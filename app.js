@@ -48,7 +48,8 @@ function restoreOldLinks(){
   if(key.startsWith('search/')){try{suffix='?q='+encodeURIComponent(decodeURIComponent(key.slice(7)).slice(0,96))}catch{}}
   location.replace(pagePath(key,code)+suffix);
  }else if(atRoot||old==='ru'||old==='en'){
-  location.replace(currentURL(code));
+  if(code!==lang)location.replace(currentURL(code));
+  else try{history.replaceState(null,'',currentURL(code))}catch{}
  }
 }
 function switchLocale(next){
@@ -133,7 +134,7 @@ const h2=s=>`<h2>${s}</h2>`;
 const heading=(s,other='')=>`<div class="heading"><h2>${s}</h2><span class="rule"></span>${other}</div>`;
 const crumbs=(cat,tail)=>`<div class="crumbs"><a href="${pageLink('')}">${tr("Главная")}</a> <b>›</b> ${cat?`<a href="${pageLink('c/'+cat)}">${C[cat][0]}</a>`:''}${cat&&tail?' <b>›</b> ':''}${tail||''}</div>`;
 const searchBox=(large=false,v='')=>`<form action="${pageLink('search')}" method="get" class="search ${large?'large':''}" role="search"><label for="query" class="sr">${tr("Поиск по вики")}</label>${I('search')}<input name="q" id="query" type="search" autocomplete="off" spellcheck="false" placeholder="${tr('Поиск по вики…')}" value="${esc(v)}" maxlength="96"><kbd>/</kbd><div id="hits" hidden></div></form>`;
-const badge=()=>img('q_logo','logotype',false);
+const badge=()=>img('q_logo','logotype',false).replace('alt=""','alt="Trollheim: Gnomes" fetchpriority="high"');
 function renderTopBar(){
  document.body.classList.toggle('front',!route);
  $('#top').innerHTML=`<div class="wrap bar">${route?`<a class="brand" href="${pageLink('')}" aria-label="${tr("На главную")}">${badge()}</a>`:('<a href="'+pageLink("all")+'" class="tinyhome" aria-label="'+tr("Все статьи")+'">'+tr("Справочник")+'</a>')}<nav id="nav">
@@ -155,7 +156,7 @@ function sketch(){
  <a class="readmore" href="${pageLink('a/'+k)}">${tr("Читать статью")} <span>⟶</span></a></div>`;
 }
 function home(){
- return `<section class="hero wrap"><div class="frontTitle"><h1><span class="sr">Trollheim: Gnomes</span>${badge()}</h1><div class="subtitle">${tr("Русская вики")}</div>${searchBox(true)}</div></section>
+ return `<section class="hero wrap"><div class="frontTitle"><h1>${badge()}</h1><div class="subtitle">${tr("Русская вики")}</div>${searchBox(true)}</div></section>
  <div class="wrap page root">
  <div class="spread"><section class="toc"><h2>${tr("Оглавление")}</h2>
  ${cats.slice(0,8).map(c=>`<a href="${pageLink('c/'+c)}">${img('q_'+c,'glyph',false)}<span>${C[c][0]}</span><i></i><b>${byCat(c).length}</b></a>`).join('')}
@@ -382,7 +383,19 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){$('#hits').hidden=true;$('.pop').hidden=true;$('nav').classList.remove('open');$('.toggle').innerHTML=I('menu');$('.toggle').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-expanded','false')}
 });
 restoreOldLinks();
-render();
+[route,activeKey]=pageKey().split('/');
+if(route==='a'&&Object.hasOwn(D,activeKey)){
+ recent=uniq([activeKey,...recent]).slice(0,12);save('recent',recent);
+ const pin=$('[data-save]');
+ if(pin&&fav.includes(activeKey))pin.outerHTML=saveBtn(activeKey);
+ const btn=$('[data-done]');
+ if(btn&&done.includes(activeKey)){btn.classList.add('on');btn.innerHTML=I('check')+' '+tr('Пройдено')}
+ $('.saved small').textContent=fav.length||'';
+ bind();
+}else if(!route&&!recent.length){
+ $('.saved small').textContent=fav.length||'';
+ bind();
+}else render();
 restoreView();
 window.addEventListener('hashchange',restoreOldLinks);
 window.addEventListener('pageshow',e=>{

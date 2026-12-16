@@ -62,7 +62,7 @@ kbd{font:20px Georgia;opacity:.72}
 .subbar>.wrap{gap:28px;justify-content:space-between;padding:24px 4px 0}
 .subbar .search{max-width:460px;height:44px;margin:0}
 .page{position:relative;isolation:isolate;padding:50px 46px 55px 39px;margin:28px auto 70px}
-.page:before{content:"";position:absolute;inset:-51px -72px -57px;z-index:-2;border-image:url(i/q_paper.webp) 190 190 213 185 fill / 97px 105px 108px 101px / 0 stretch;filter:brightness(1.23) saturate(.88) drop-shadow(1px 7px 12px #080602a6);pointer-events:none}
+.page:before{content:"";position:absolute;inset:-51px -72px -57px;z-index:-2;border-image:url(i/q_paper.webp) 95 95 106.5 92.5 fill / 97px 105px 108px 101px / 0 stretch;filter:brightness(1.23) saturate(.88) drop-shadow(1px 7px 12px #080602a6);pointer-events:none}
 .page:after{position:absolute;content:"";inset:16px 8px 24px;z-index:-1;pointer-events:none;background:var(--paper) repeat 50% top/740px;mix-blend-mode:multiply;opacity:.13;mask-image:linear-gradient(transparent,#000 85px,#000 calc(100% - 85px),transparent)}
 .inner:before{border-image-repeat:stretch round}
 .root{margin-top:0}
@@ -330,3 +330,5 @@ header .tinyhome{font-size:18px}.tinyhome:before{content:none}
 }
 
 html{overflow-x:clip}.foot .site-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}.site-links a{font-size:18px}.art img{max-width:100%}.article h1{hyphens:auto}.sr:focus-visible{clip-path:none;width:auto;height:auto;background:#171d11;color:#fff;padding:10px;z-index:8}
+
+.logotype{color:var(--gold);font:700 clamp(17px,2.2vw,34px)/1.22 var(--cap)}.frontTitle .logotype{text-align:center}.brand .logotype{font-size:16px}.frontTitle h1{line-height:1}.frontTitle h1 img{display:block}
