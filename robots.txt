@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leivdenis.github.io/trollheim-wiki/sitemap.xml
